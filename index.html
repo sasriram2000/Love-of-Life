@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Happy Birthday ❤️ Jan 12</title>
+  <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;600;700&family=JetBrains+Mono:wght@400;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #fff;
+      font-family: 'Work Sans', sans-serif;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* ================= PART 1: FAAHIM-STYLE INTRO ================= */
+    #part1 {
+      position: fixed;
+      inset: 0;
+      background: #ffffff;
+      color: #222;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      z-index: 20;
+      transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+    #part1.fade-out {
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(1.04);
+    }
+
+    .scene {
+      position: absolute;
+      max-width: 540px;
+      width: 90%;
+      opacity: 0;
+      transform: translateY(18px) scale(0.97);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+      pointer-events: none;
+    }
+    .scene.active {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .s1-title { font-size: 2.3rem; font-weight: 400; margin-bottom: 10px; }
+    .s1-sub { font-size: 1.15rem; color: #666; }
+
+    /* Fake chat box */
+    .chat-box {
+      border: 1.5px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 18px;
+      text-align: left;
+      background: #fafafa;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+    }
+    .chat-text {
+      font-size: 1.05rem;
+      color: #333;
+      min-height: 54px;
+      line-height: 1.5;
+    }
+    .chat-footer {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 12px;
+    }
+    .fake-send {
+      background: #15a1ed;
+      color: #fff;
+      border: none;
+      padding: 8px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: transform 0.15s ease, background 0.2s;
+    }
+    .fake-send.pressed {
+      transform: scale(0.9);
+      background: #0d7ec0;
+    }
+
+    .idea-line {
+      font-size: 1.45rem;
+      font-weight: 400;
+      line-height: 1.5;
+      color: #222;
+    }
+    .highlight-blue {
+      background: #15a1ed;
+      color: #fff;
+      padding: 2px 10px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+    .big-so {
+      font-size: 5rem;
+      font-weight: 700;
+      letter-spacing: 8px;
+      color: #111;
+    }
+
+    /* Polaroid / Birthday Card frame */
+    .bday-card {
+      background: #fff;
+      padding: 18px 18px 26px;
+      border-radius: 18px;
+      box-shadow: 0 20px 50px rgba(236, 72, 153, 0.18);
+      border: 1px solid #fce7f3;
+      max-width: 340px;
+      margin: 0 auto;
+    }
+    .bday-banner {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.85rem;
+      color: #e11d48;
+      margin-bottom: 8px;
+    }
+    .bday-date {
+      display: inline-block;
+      background: #ffe4e6;
+      color: #be123c;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .bday-wish {
+      font-size: 1rem;
+      color: #444;
+      line-height: 1.5;
+    }
+
+    /* Floating balloons */
+    .balloon {
+      position: fixed;
+      bottom: -80px;
+      width: 38px;
+      height: 46px;
+      border-radius: 50% 50% 50% 50% / 45% 45% 55% 55%;
+      opacity: 0.85;
+      z-index: 25;
+      pointer-events: none;
+      animation: floatUp linear forwards;
+    }
+    .balloon::after {
+      content: "";
+      position: absolute;
+      bottom: -18px;
+      left: 50%;
+      width: 1px;
+      height: 18px;
+      background: rgba(0,0,0,0.25);
+    }
+    @keyframes floatUp {
+      to { transform: translateY(-120vh) rotate(12deg); }
+    }
+
+    /* ================= PART 2 & 3: ASCII FLOWERS, HEART & GIFTS ================= */
+    #part2 {
+      position: fixed;
+      inset: 0;
+      background: #060308;
+      color: #ff7eb3;
+      font-family: 'JetBrains Mono', monospace;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 1.1s ease;
+      z-index: 10;
+    }
+    #part2.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    canvas {
+      display: block;
+      position: absolute;
+      inset: 0;
+    }
+
+    /* Bottom Action Pill */
+    #hud {
+      position: fixed;
+      bottom: 26px;
+      left: 0;
+      right: 0;
+      z-index: 30;
+      display: flex;
+      justify-content: center;
+      padding: 0 16px;
+    }
+    .action-btn {
+      background: rgba(255, 45, 110, 0.2);
+      border: 1px solid rgba(255, 120, 170, 0.5);
+      color: #ffd6e7;
+      padding: 11px 22px;
+      border-radius: 999px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 0 20px rgba(255, 45, 110, 0.25);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+
+    /* ================= PART 3: OPEN GIFTS ONE BY ONE MODAL ================= */
+    #giftOverlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 3, 10, 0.78);
+      backdrop-filter: blur(8px);
+      z-index: 40;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+      font-family: 'Work Sans', sans-serif;
+    }
+    #giftOverlay.show {
+      display: flex;
+      animation: fadeIn 0.5s ease;
+    }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    .gift-header {
+      color: #fff;
+      margin-bottom: 18px;
+      max-width: 380px;
+    }
+    .gift-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.65rem;
+      color: #ff85b3;
+      margin-bottom: 6px;
+    }
+    .gift-header p {
+      font-size: 0.95rem;
+      color: #e2d4dc;
+      line-height: 1.45;
+    }
+
+    .gift-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      width: 100%;
+      max-width: 360px;
+    }
+    .gift-card {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 130, 180, 0.3);
+      border-radius: 16px;
+      padding: 15px 18px;
+      color: #fff;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .gift-card.locked {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .gift-card.unlocked {
+      border-color: #ff5c97;
+      box-shadow: 0 0 22px rgba(255, 65, 130, 0.25);
+    }
+    .gift-card.opened {
+      background: rgba(255, 65, 130, 0.16);
+      border-color: #ff85b3;
+    }
+    .gift-step {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: #ff85b3;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .gift-title {
+      font-size: 1.08rem;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .gift-desc {
+      font-size: 0.88rem;
+      color: #f3dfe8;
+      margin-top: 8px;
+      line-height: 1.45;
+      display: none;
+    }
+    .gift-card.opened .gift-desc {
+      display: block;
+      animation: fadeIn 0.4s ease;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= PART 1: FAAHIM-STYLE INTRO ================= -->
+  <div id="part1">
+    <!-- Scene 1 -->
+    <div class="scene active" id="sc1">
+      <div class="s1-title">Hey <span id="herName1" style="color:#e11d48;font-weight:600;">My Love</span> ✨</div>
+      <div class="s1-sub">Wait a second... look at the clock. It's January 12!</div>
+    </div>
+
+    <!-- Scene 2 -->
+    <div class="scene" id="sc2">
+      <div class="s1-title">It's your birthday!! 🎉</div>
+      <div class="s1-sub">Even from India to Luton, I wouldn't miss 12:00 AM for the world.</div>
+    </div>
+
+    <!-- Scene 3: Fake Message Box -->
+    <div class="scene" id="sc3">
+      <div class="chat-box">
+        <div class="chat-text" id="typedMsg"></div>
+        <div class="chat-footer">
+          <button class="fake-send" id="sendBtn">Send</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scene 4 -->
+    <div class="scene" id="sc4">
+      <div class="idea-line">That's what I was going to send.<br><br><strong>But then I stopped.</strong></div>
+    </div>
+
+    <!-- Scene 5 -->
+    <div class="scene" id="sc5">
+      <div class="idea-line">I realised I wanted to do something <span class="highlight-blue">Special</span><br><br>Because <strong>You are Special :)</strong></div>
+    </div>
+
+    <!-- Scene 6 -->
+    <div class="scene" id="sc6">
+      <div class="big-so">SO</div>
+    </div>
+
+    <!-- Scene 7: Birthday Card + Balloons -->
+    <div class="scene" id="sc7">
+      <div class="bday-card">
+        <div class="bday-date">12 JANUARY • 12:00 AM</div>
+        <div class="bday-banner">Happy Birthday! ❤️</div>
+        <div class="bday-wish">May your year ahead be filled with endless smiles, warmth, and love. Now watch what I coded for you...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= PART 2: ASCII FLOWERS & HEART ================= -->
+  <div id="part2">
+    <canvas id="c"></canvas>
+    <div id="hud">
+      <button class="action-btn" id="nextBtn">Tap to turn flowers into my heart ❤️</button>
+    </div>
+  </div>
+
+  <!-- ================= PART 3: OPEN GIFTS ONE BY ONE ================= -->
+  <div id="giftOverlay">
+    <div class="gift-header">
+      <h2>Now Open Your Gifts 🎁</h2>
+      <p>Keep me on video call &amp; open the parcel I sent you—<strong>one by one</strong>, in order!</p>
+    </div>
+
+    <div class="gift-stack">
+      <div class="gift-card unlocked" id="g1" onclick="openGift(1)">
+        <div class="gift-step">Gift #1 • Tap to Reveal</div>
+        <div class="gift-title"><span>✉️ First: The Handwritten Letter</span><span id="g1-icon">🔒</span></div>
+        <div class="gift-desc">Read every word slowly first—written straight from my heart in India all the way to you in Luton.</div>
+      </div>
+
+      <div class="gift-card locked" id="g2" onclick="openGift(2)">
+        <div class="gift-step">Gift #2 • Unlocks After #1</div>
+        <div class="gift-title"><span>✨ Second: The Bangles</span><span id="g2-icon">🔒</span></div>
+        <div class="gift-desc">Put them on right now while I'm watching! Every time you look at your wrists, remember I'm right beside you.</div>
+      </div>
+
+      <div class="gift-card locked" id="g3" onclick="openGift(3)">
+        <div class="gift-step">Gift #3 • Unlocks After #2</div>
+        <div class="gift-title"><span>💎 Third: The Nose Pin</span><span id="g3-icon">🔒</span></div>
+        <div class="gift-desc">A tiny sparkle picked just for you. Happy Birthday, my love—I can't wait to see you wear it! ❤️</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==========================================
+    // CUSTOMIZE HER NAME HERE:
+    const HER_NAME = "My Love";
+    // ==========================================
+    document.getElementById('herName1').textContent = HER_NAME;
+
+    // --- PART 1 SEQUENCE (Faahim-style storytelling) ---
+    function showScene(id) {
+      document.querySelectorAll('.scene').forEach(s => s.classList.remove('active'));
+      const el = document.getElementById(id);
+      if (el) el.classList.add('active');
+    }
+
+    function spawnBalloons() {
+      const colors = ['#ff4d8d', '#ff85b3', '#fbbf24', '#38bdf8', '#a855f7', '#f43f5e'];
+      for (let i = 0; i < 24; i++) {
+        setTimeout(() => {
+          const b = document.createElement('div');
+          b.className = 'balloon';
+          b.style.left = Math.random() * 94 + 'vw';
+          b.style.background = colors[i % colors.length];
+          b.style.animationDuration = (3.5 + Math.random() * 2.5) + 's';
+          document.body.appendChild(b);
+          setTimeout(() => b.remove(), 6500);
+        }, i * 120);
+      }
+    }
+
+    function runPart1() {
+      setTimeout(() => showScene('sc2'), 2800);
+
+      // Scene 3: Typing effect
+      setTimeout(() => {
+        showScene('sc3');
+        const msg = "Happy birthday to you!! Yeee! Many many happy returns of the day blah blah...";
+        const target = document.getElementById('typedMsg');
+        let idx = 0;
+        const typer = setInterval(() => {
+          target.textContent += msg[idx++];
+          if (idx >= msg.length) {
+            clearInterval(typer);
+            setTimeout(() => document.getElementById('sendBtn').classList.add('pressed'), 350);
+          }
+        }, 38);
+      }, 6000);
+
+      setTimeout(() => showScene('sc4'), 10800);
+      setTimeout(() => showScene('sc5'), 13800);
+      setTimeout(() => showScene('sc6'), 17200);
+
+      // Scene 7: Card + Balloons
+      setTimeout(() => {
+        showScene('sc7');
+        spawnBalloons();
+      }, 19200);
+
+      // Transition to Part 2: Coded ASCII Flowers
+      setTimeout(() => {
+        document.getElementById('part1').classList.add('fade-out');
+        document.getElementById('part2').classList.add('active');
+        startAsciiCanvas();
+      }, 24200);
+    }
+    runPart1();
+
+    // --- PART 2: ASCII FLOWERS -> ASCII HEART -> OPEN GIFTS ---
+    const canvas = document.getElementById('c');
+    const ctx = canvas.getContext('2d');
+    const nextBtn = document.getElementById('nextBtn');
+
+    let W, H;
+    const GLYPHS = " .:-=+*#%@01♥";
+    const PHRASES = [
+      "Happy Birthday ❤️", "I love you", "Ti amo", "Ami tomake bhalobashi",
+      "Wo ai ni", "Seni seviyorum", "Je t'aime", "Te amo", "S'agapo",
+      "Saranghae", "Aishiteru", "Naan unnai kadhalikkiren"
+    ];
+
+    let stage = 0; // 0 = Flowers, 1 = Heart + Multilingual, 2 = Gift Prompt
+    let particles = [];
+    let floatingWords = [];
+    let animStarted = false;
+
+    function resize() {
+      W = canvas.width = window.innerWidth;
+      H = canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    function getFlowerPoints() {
+      const pts = [];
+      const centers = [
+        { x: W * 0.5, y: H * 0.35, r: Math.min(W, H) * 0.16, petals: 6, rot: 0.2 },
+        { x: W * 0.33, y: H * 0.52, r: Math.min(W, H) * 0.13, petals: 6, rot: 0.8 },
+        { x: W * 0.67, y: H * 0.50, r: Math.min(W, H) * 0.13, petals: 6, rot: -0.5 }
+      ];
+
+      centers.forEach(c => {
+        for (let sy = c.y; sy < H * 0.80; sy += 8) {
+          const bend = Math.sin((sy - c.y) * 0.015) * 14;
+          pts.push({ tx: c.x + bend, ty: sy, shade: 0.65, color: '#4ade80' });
+        }
+      });
+
+      centers.forEach(c => {
+        for (let a = 0; a < Math.PI * 2; a += 0.045) {
+          const petalShape = Math.abs(Math.cos((a + c.rot) * (c.petals / 2)));
+          const maxR = c.r * (0.25 + 0.75 * Math.pow(petalShape, 0.7));
+          for (let rad = 6; rad <= maxR; rad += 8) {
+            const ratio = rad / maxR;
+            pts.push({
+              tx: c.x + Math.cos(a) * rad,
+              ty: c.y + Math.sin(a) * rad,
+              shade: 1 - ratio * 0.4,
+              color: ratio < 0.28 ? '#fde047' : (ratio < 0.65 ? '#fb7185' : '#e11d48')
+            });
+          }
+        }
+      });
+      return pts;
+    }
+
+    function getHeartPoints() {
+      const pts = [];
+      const scale = Math.min(W, H) * 0.026;
+      const cx = W / 2;
+      const cy = H / 2 - 18;
+
+      for (let y = -18; y <= 18; y += 0.55) {
+        for (let x = -18; x <= 18; x += 0.45) {
+          const nx = x / 13;
+          const ny = -y / 13;
+          const eq = Math.pow(nx * nx + ny * ny - 1, 3) - nx * nx * Math.pow(ny, 3);
+          if (eq <= 0) {
+            const z = Math.sqrt(Math.max(0, 1 - (nx * nx + ny * ny) * 0.65));
+            pts.push({ tx: cx + x * scale, ty: cy + y * scale, shade: z, color: null });
+          }
+        }
+      }
+      return pts;
+    }
+
+    function initParticles(targets) {
+      const count = Math.max(particles.length, targets.length);
+      const next = [];
+      for (let i = 0; i < count; i++) {
+        const t = targets[i % targets.length];
+        const prev = particles[i] || {
+          x: W / 2 + (Math.random() - 0.5) * W,
+          y: H / 2 + (Math.random() - 0.5) * H
+        };
+        next.push({
+          x: prev.x,
+          y: prev.y,
+          tx: t.tx,
+          ty: t.ty,
+          shade: t.shade,
+          color: t.color || null,
+          char: GLYPHS[Math.floor(Math.random() * GLYPHS.length)]
+        });
+      }
+      particles = next;
+    }
+
+    nextBtn.addEventListener('click', () => {
+      if (stage === 0) {
+        stage = 1;
+        initParticles(getHeartPoints());
+        floatingWords = [];
+        for (let i = 0; i < 22; i++) {
+          floatingWords.push({
+            text: PHRASES[i % PHRASES.length],
+            angle: (i / 22) * Math.PI * 2,
+            dist: 24 + (i % 4) * 32,
+            speed: 0.35 + Math.random() * 0.35,
+            alpha: 0
+          });
+        }
+        nextBtn.textContent = "Now tap to open your birthday gifts 🎁";
+      } else if (stage === 1) {
+        stage = 2;
+        document.getElementById('giftOverlay').classList.add('show');
+        nextBtn.style.display = 'none';
+      }
+    });
+
+    function startAsciiCanvas() {
+      if (animStarted) return;
+      animStarted = true;
+      initParticles(getFlowerPoints());
+      let last = performance.now();
+
+      function loop(now) {
+        const dt = Math.min(0.05, (now - last) / 1000);
+        last = now;
+
+        ctx.fillStyle = 'rgba(6, 3, 8, 0.28)';
+        ctx.fillRect(0, 0, W, H);
+
+        // Matrix rain background
+        ctx.font = '10px monospace';
+        ctx.fillStyle = 'rgba(255, 65, 125, 0.14)';
+        for (let i = 0; i < 16; i++) {
+          const rx = ((Math.sin(now * 0.001 + i * 7) + 1) * 0.5) * W;
+          const ry = ((now * 0.06 + i * 97) % H);
+          ctx.fillText(GLYPHS[(i + Math.floor(now / 120)) % GLYPHS.length], rx, ry);
+        }
+
+        const beat = stage >= 1 ? 1 + Math.pow(Math.sin(now * 0.0045), 8) * 0.08 : 1;
+        const cx = W / 2;
+        const cy = H / 2 - 18;
+
+        ctx.font = 'bold 10px monospace';
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          const targetX = stage >= 1 ? cx + (p.tx - cx) * beat : p.tx + Math.sin(now * 0.002 + i) * 2;
+          const targetY = stage >= 1 ? cy + (p.ty - cy) * beat : p.ty + Math.cos(now * 0.002 + i) * 2;
+
+          p.x += (targetX - p.x) * 0.08;
+          p.y += (targetY - p.y) * 0.08;
+
+          if (Math.random() < 0.04) {
+            p.char = GLYPHS[Math.floor(p.shade * (GLYPHS.length - 1))];
+          }
+
+          if (stage === 0 && p.color) {
+            ctx.fillStyle = p.color;
+          } else {
+            const glow = Math.floor(140 + p.shade * 115);
+            ctx.fillStyle = `rgb(${glow}, ${Math.floor(glow * 0.28)}, ${Math.floor(glow * 0.55)})`;
+          }
+          ctx.fillText(p.char, p.x, p.y);
+        }
+
+        // Top caption during flower stage
+        if (stage === 0) {
+          ctx.save();
+          ctx.textAlign = 'center';
+          ctx.fillStyle = '#ffd6e7';
+          ctx.font = 'bold 15px monospace';
+          ctx.fillText("Who needs flowers when I can code them for you? 🌸", cx, 46);
+          ctx.restore();
+        }
+
+        // Multilingual + Center Message during heart stage
+        if (stage >= 1) {
+          ctx.font = 'bold 11px monospace';
+          ctx.textAlign = 'center';
+          floatingWords.forEach(w => {
+            w.alpha = Math.min(0.92, w.alpha + dt * 0.6);
+            const wx = cx + Math.cos(w.angle + now * 0.0003 * w.speed) * w.dist * 1.15;
+            const wy = cy + Math.sin(w.angle + now * 0.0003 * w.speed) * w.dist * 0.85;
+            ctx.fillStyle = `rgba(255, 225, 240, ${w.alpha})`;
+            ctx.fillText(w.text, wx, wy);
+          });
+
+          ctx.save();
+          ctx.shadowColor = '#ff2a7a';
+          ctx.shadowBlur = 18;
+          ctx.fillStyle = '#ffffff';
+          ctx.font = 'bold 24px monospace';
+          ctx.fillText('Happy Birthday', cx, cy - 8);
+          ctx.fillText('I Love You ❤️', cx, cy + 22);
+          ctx.restore();
+        }
+
+        requestAnimationFrame(loop);
+      }
+      requestAnimationFrame(loop);
+    }
+
+    // --- PART 3: SEQUENTIAL GIFT UNLOCKING ---
+    let unlockedStep = 1;
+    function openGift(num) {
+      if (num > unlockedStep) return;
+      const card = document.getElementById('g' + num);
+      card.classList.add('opened');
+      document.getElementById('g' + num + '-icon').textContent = '✨';
+
+      if (num === unlockedStep && num < 3) {
+        unlockedStep = num + 1;
+        const nextCard = document.getElementById('g' + unlockedStep);
+        nextCard.classList.remove('locked');
+        nextCard.classList.add('unlocked');
+        nextCard.querySelector('.gift-step').textContent = `Gift #${unlockedStep} • Tap to Reveal`;
+      }
+    }
+  </script>
+</body>
+</html>
